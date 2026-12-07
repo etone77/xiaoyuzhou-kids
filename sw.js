@@ -1,4 +1,4 @@
-const CACHE = 'xiaoyuzhou-v3';
+const CACHE = 'xiaoyuzhou-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
 
 self.addEventListener('install', event => event.waitUntil(

@@ -19,7 +19,7 @@
     .hero{background:linear-gradient(135deg,#155eef,#4032a8);border-radius:27px;padding:24px;color:white;position:relative;overflow:hidden;box-shadow:0 14px 32px #155eef30}.hero:after{content:'✦  ✧  ✦';position:absolute;right:13px;top:19px;color:#ffdc70;font-size:24px;letter-spacing:8px;transform:rotate(16deg)}.hero h1{font-size:1.8rem;line-height:1.2;margin:0 60px 8px 0}.hero p{max-width:500px;margin:0 0 15px;color:#e5ecff}.today{display:inline-flex;align-items:center;gap:8px;border-radius:14px;background:#ffffff1e;padding:10px 12px;font-weight:700}.today b{color:#ffdc70}
     .notice{display:flex;gap:10px;align-items:flex-start;background:#fff8dc;border:1px solid #f6df86;border-radius:18px;padding:13px 14px;margin:16px 0;font-size:.9rem}.notice span{font-size:1.2rem}.notice strong{display:block;margin-bottom:2px}
     h2{font-size:1.1rem;margin:24px 2px 12px}.path{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;min-height:74px;font-size:.77rem;font-weight:700;color:#3a4b6b}.step.done{background:var(--mint);border-color:#8ee3c4}.step .emoji{display:block;font-size:1.35rem;margin-bottom:3px}
-    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px;min-height:188px;display:flex;flex-direction:column}.icon{font-size:2rem}.card h3{font-size:1.1rem;margin:7px 0 3px}.card p{font-size:.86rem;color:#596b87;margin:0 0 11px}.meta{font-size:.76rem;color:#62708a;margin-top:auto;margin-bottom:10px}.play{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:var(--blue);color:#fff;border-radius:12px;padding:10px 8px;font-weight:750;font-size:.9rem}.play:active{transform:scale(.98)}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.age-note{background:#eef6ff;border:1px solid #c9ddff;border-radius:16px;padding:12px 14px;color:#385376;font-size:.88rem;margin:-2px 0 15px}.age-heading{font-size:1rem;margin:20px 2px 10px;color:#2451a6}.age-heading span{font-size:.78rem;font-weight:650;color:#657793;margin-left:5px}.card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px;min-height:188px;display:flex;flex-direction:column}.icon{font-size:2rem}.card h3{font-size:1.1rem;margin:7px 0 3px}.card p{font-size:.86rem;color:#596b87;margin:0 0 11px}.meta{font-size:.76rem;color:#62708a;margin-top:auto;margin-bottom:10px}.play{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:var(--blue);color:#fff;border-radius:12px;padding:10px 8px;font-weight:750;font-size:.9rem}.play:active{transform:scale(.98)}
     .challenge{background:linear-gradient(135deg,#e8fff3,#e5f3ff);border-radius:22px;padding:17px}.challenge h3{margin:0 0 5px;font-size:1.08rem}.challenge p{margin:0 0 12px;color:#405675}.taskrow{display:flex;gap:9px;align-items:center}.check{width:28px;height:28px;border-radius:9px;border:2px solid #75caa9;background:white;color:#167351;font-weight:900}.check.on{background:#31ad7d;border-color:#31ad7d;color:white}.taskrow span{font-size:.93rem}
     .schedule{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.day{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #edf1f6}.day:last-child{border:0}.day b{font-size:.92rem}.day span{font-size:.87rem;color:#4b5d79}.mini{border-radius:8px;background:#edf3ff;color:#2451a6;padding:5px 7px;font-size:.75rem;font-weight:700}
     .parent{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px}.parent summary{font-weight:780;cursor:pointer}.parent ul{margin:10px 0 5px;padding-left:20px;color:#52627c;font-size:.88rem}.parent a{color:#155eef}.footer{text-align:center;color:#6c7b93;font-size:.76rem;margin:19px 10px 0}.focus{display:none;text-align:center;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px}.focus.show{display:block}.focus h2{margin:0 0 8px}.focus p{color:#52627c;margin:0 0 14px}.return{background:#e8f0ff;color:#155eef;border-radius:10px;padding:9px 12px;font-weight:700}
@@ -29,31 +29,38 @@
 <body>
   <main class="shell">
     <header class="top"><div class="planet">🪐</div><div><div class="title">小宇宙百科</div><div class="sub">看一點・想一想・動一動</div></div><button class="pill" id="mode" aria-label="切換專注模式">🎯 專注</button></header>
-    <section class="hero" aria-labelledby="welcome"><h1 id="welcome">今天，探索一個新世界！</h1><p>選一個主題，先看 10–15 分鐘，再完成一個小小挑戰。</p><div class="today">今日任務：<b id="todayTopic">認識星星</b></div></section>
+    <section class="hero" aria-labelledby="welcome"><h1 id="welcome">今天，探索一個新世界！</h1><p>專為 6–12 歲設計：選一個分齡主題，看 10–15 分鐘，再完成一個小小挑戰。</p><div class="today">今日任務：<b id="todayTopic">認識星星</b></div></section>
     <aside class="notice"><span>👨‍👩‍👧</span><div><strong>先由大人選好再播放</strong>這裡只連到教育頻道／播放清單；建議使用 YouTube Kids、關閉自動播放，並陪孩子一起討論。</div></aside>
     <section id="home">
       <h2>今天的探索路徑</h2>
       <div class="path" aria-label="五步探索"><div class="step"><span class="emoji">▶️</span>看影片</div><div class="step"><span class="emoji">💡</span>說發現</div><div class="step"><span class="emoji">❓</span>問問題</div><div class="step"><span class="emoji">✏️</span>畫下來</div><div class="step"><span class="emoji">🏅</span>完成！</div></div>
-      <h2>選一個主題</h2>
+      <h2>6–12 歲分齡精選</h2>
+      <div class="age-note">每次只選一支：6–8 歲先以「看懂、說出來」為主；9–12 歲可加上「推理、查證、動手做」。較長影片可只看前 10–15 分鐘。</div>
+
+      <h3 class="age-heading">6–8 歲｜入門探索 <span>建議親子共看</span></h3>
       <div class="cards">
-        <article class="card"><div class="icon">🐋</div><h3>動物與自然</h3><p>跟著中文兒少節目，認識動物、棲地與自然現象。</p><div class="meta">建議 4–9 歲｜國語兒少節目</div><a class="play" data-topic="動物與自然" target="_blank" rel="noopener" href="https://www.youtube.com/@PTSKIDS">▶ 開啟中文自然探索</a></article>
-        <article class="card"><div class="icon">🔬</div><h3>科學小實驗</h3><p>從光、聲音、水到植物，用國語影片一起找答案。</p><div class="meta">建議 6–9 歲｜國語科普影片</div><a class="play" data-topic="科學小實驗" target="_blank" rel="noopener" href="https://www.youtube.com/@i-showfun2180">▶ 開啟科學小實驗</a></article>
-        <article class="card"><div class="icon">🚀</div><h3>太空與地球</h3><p>從月亮、星座到望遠鏡，跟著國語科普一起看宇宙。</p><div class="meta">建議 6–9 歲｜國語科普影片</div><a class="play" data-topic="太空與地球" target="_blank" rel="noopener" href="https://www.youtube.com/@i-showfun2180">▶ 開啟地球與太空探索</a></article>
-        <article class="card"><div class="icon">🧩</div><h3>數學與邏輯</h3><p>用圖像、推理和數學，把答案一步步想出來。</p><div class="meta">建議 7–9 歲｜國語教學影片</div><a class="play" data-topic="數學與邏輯" target="_blank" rel="noopener" href="https://www.youtube.com/@JunyiAcademy">▶ 開啟數學與邏輯</a></article>
-        <article class="card"><div class="icon">🌱</div><h3>中文在地探索</h3><p>從台灣自然、生活科學到故事與文化。</p><div class="meta">建議 4–9 歲｜國語兒少節目</div><a class="play" data-topic="中文在地探索" target="_blank" rel="noopener" href="https://www.youtube.com/@PTSKIDS">▶ 開啟小公視中文內容</a></article>
-        <article class="card"><div class="icon">🧠</div><h3>先看再說</h3><p>每支影片後，用一句話說「我發現……」。</p><div class="meta">親子共看｜10–15 分鐘就好</div><button class="play" id="random">✦ 抽今日任務</button></article>
+        <article class="card"><div class="icon">🐒</div><h3>動物小學堂</h3><p>認識動物園裡的狐猴、水獺、野馬與亞洲象，想想動物為什麼也要「上課」。</p><div class="meta">小公視《下課花路米》｜可分段看 10–15 分鐘</div><a class="play" data-topic="動物小學堂" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=fR-HZF1kUjM">▶ 播放動物小學堂</a></article>
+        <article class="card"><div class="icon">✨</div><h3>星空饗宴</h3><p>從星座、望遠鏡到流星雨，建立「抬頭看天空」的好奇心。</p><div class="meta">小公視《下課花路米》｜較長內容建議分段</div><a class="play" data-topic="星空饗宴" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bKTSmWrxC3g">▶ 播放星空饗宴</a></article>
+        <article class="card"><div class="icon">🌿</div><h3>動物與植物</h3><p>從動物園、海洋到生活環境，挑一支短片後說說「牠需要什麼」。</p><div class="meta">小公視官方主題頁｜由大人先挑一支</div><a class="play" data-topic="動物與植物" target="_blank" rel="noopener" href="https://www.ptskids.tw/fourth/68">▶ 開啟動植物精選</a></article>
+      </div>
+
+      <h3 class="age-heading">9–12 歲｜進階思考 <span>可自行觀看再討論</span></h3>
+      <div class="cards">
+        <article class="card"><div class="icon">🛰️</div><h3>太空中心探險</h3><p>看衛星發射前要做哪些測試，認識音震、溫度與太陽能的用途。</p><div class="meta">小公視《下課花路米》｜建議分兩次觀看</div><a class="play" data-topic="太空中心探險" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=JDX0TFyk-Zw">▶ 播放太空中心探險</a></article>
+        <article class="card"><div class="icon">🧩</div><h3>若 P 則 Q</h3><p>用「如果……那麼……」練習因果關係與合理推論，看完自己出一題。</p><div class="meta">均一教育平台｜約 5 分鐘｜邏輯推理</div><a class="play" data-topic="邏輯推理" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lpHLk3aKbI4">▶ 播放邏輯推理</a></article>
+        <article class="card"><div class="icon">🔎</div><h3>國小自然小探險</h3><p>依年級探索光、聲音、熱、力與星空；看完再做一個安全的觀察紀錄。</p><div class="meta">均一國小自然｜三至六年級可依主題選看</div><a class="play" data-topic="國小自然小探險" target="_blank" rel="noopener" href="https://www.junyiacademy.org/topics/ns-ele">▶ 開啟國小自然</a></article>
       </div>
       <h2>離開螢幕的小挑戰</h2>
       <section class="challenge"><h3 id="challengeTitle">畫一張「我想去的星球」</h3><p id="challengeCopy">幫它取名字，再畫出上面有什麼生物、天氣和交通工具。</p><div class="taskrow"><button class="check" id="check" aria-label="完成挑戰">✓</button><span id="checkText">做完後，按一下留下今日小徽章。</span></div></section>
       <h2>一週播放規劃</h2>
-      <section class="schedule" aria-label="每週播放規劃"><div class="day"><b>週一</b><span>動物的超能力</span><em class="mini">10 分鐘</em></div><div class="day"><b>週二</b><span>小小科學家</span><em class="mini">12 分鐘</em></div><div class="day"><b>週三</b><span>太空觀察日</span><em class="mini">10 分鐘</em></div><div class="day"><b>週四</b><span>邏輯小謎題</span><em class="mini">10 分鐘</em></div><div class="day"><b>週五</b><span>中文自然探索</span><em class="mini">15 分鐘</em></div><div class="day"><b>週末</b><span>親子選播＋動手做</span><em class="mini">15 分鐘</em></div></section>
-      <details class="parent"><summary>家長設定與安全提醒</summary><ul><li>建議在 <a href="https://www.youtubekids.com/" target="_blank" rel="noopener">YouTube Kids</a> 中建立孩子個人檔案，並設定核准內容。</li><li>播放前請先確認影片、字幕與廣告是否符合孩子年齡；本頁的連結不會取代家長監護。</li><li>在 YouTube 中關閉「自動播放」，每次看完就回到這裡選下一個主題。</li><li>每日以 10–15 分鐘為一輪；看完必做一個口說、繪畫或觀察活動。</li></ul></details>
+      <section class="schedule" aria-label="每週播放規劃"><div class="day"><b>週一</b><span>6–8 歲：動物小學堂</span><em class="mini">10 分鐘</em></div><div class="day"><b>週二</b><span>6–8 歲：星空與觀察</span><em class="mini">10 分鐘</em></div><div class="day"><b>週三</b><span>6–8 歲：動植物小發現</span><em class="mini">10 分鐘</em></div><div class="day"><b>週四</b><span>9–12 歲：太空中心探險</span><em class="mini">15 分鐘</em></div><div class="day"><b>週五</b><span>9–12 歲：邏輯與自然</span><em class="mini">10 分鐘</em></div><div class="day"><b>週末</b><span>親子重播＋畫圖或實驗</span><em class="mini">15 分鐘</em></div></section>
+      <details class="parent"><summary>家長設定與分齡提醒</summary><ul><li>6–8 歲建議共看；9–12 歲可先看再用一句話說出「我學到什麼」。</li><li>建議在 <a href="https://www.youtubekids.com/" target="_blank" rel="noopener">YouTube Kids</a> 中建立孩子個人檔案，並設定核准內容。</li><li>播放前請先確認影片、字幕與廣告是否符合孩子當天的狀態；本頁的連結不會取代家長監護。</li><li>在 YouTube 中關閉「自動播放」，每次看完只做一個口說、繪畫或觀察活動。</li></ul></details>
     </section>
     <section class="focus" id="focusPanel"><h2>🎯 專注時間</h2><p id="timer">10:00</p><button class="return" id="back">回到探索地圖</button></section>
     <p class="footer">影片版權與播放體驗由 YouTube 及各頻道管理。本工具只協助規劃與記錄親子學習。</p>
   </main>
   <script>
-    const topics=['認識星星','找找動物的超能力','水會去哪裡？','我身體的祕密','一個好玩的邏輯題'];
+    const topics=['動物小學堂','星空饗宴','動植物小發現','太空中心探險','邏輯推理','國小自然小探險'];
     const challenges=[
       ['畫一張「我想去的星球」','幫它取名字，再畫出上面有什麼生物、天氣和交通工具。'],
       ['當一次動物偵探','在家中或窗外找三種生物，說說牠們在哪裡、正在做什麼。'],

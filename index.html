@@ -21,7 +21,7 @@
     h2{font-size:1.1rem;margin:24px 2px 12px}.path{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;min-height:74px;font-size:.77rem;font-weight:700;color:#3a4b6b}.step.done{background:var(--mint);border-color:#8ee3c4}.step .emoji{display:block;font-size:1.35rem;margin-bottom:3px}
     .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.age-note{background:#eef6ff;border:1px solid #c9ddff;border-radius:16px;padding:12px 14px;color:#385376;font-size:.88rem;margin:-2px 0 15px}.age-heading{font-size:1rem;margin:20px 2px 10px;color:#2451a6}.age-heading span{font-size:.78rem;font-weight:650;color:#657793;margin-left:5px}.card{border:1px solid var(--line);background:#fff;border-radius:20px;padding:15px;min-height:188px;display:flex;flex-direction:column}.icon{font-size:2rem}.card h3{font-size:1.1rem;margin:7px 0 3px}.card p{font-size:.86rem;color:#596b87;margin:0 0 11px}.meta{font-size:.76rem;color:#62708a;margin-top:auto;margin-bottom:10px}.play{display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;background:var(--blue);color:#fff;border-radius:12px;padding:10px 8px;font-weight:750;font-size:.9rem}.play:active{transform:scale(.98)}
     .challenge{background:linear-gradient(135deg,#e8fff3,#e5f3ff);border-radius:22px;padding:17px}.challenge h3{margin:0 0 5px;font-size:1.08rem}.challenge p{margin:0 0 12px;color:#405675}.taskrow{display:flex;gap:9px;align-items:center}.check{width:28px;height:28px;border-radius:9px;border:2px solid #75caa9;background:white;color:#167351;font-weight:900}.check.on{background:#31ad7d;border-color:#31ad7d;color:white}.taskrow span{font-size:.93rem}
-    .schedule{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.day{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #edf1f6}.day:last-child{border:0}.day b{font-size:.92rem}.day span{font-size:.87rem;color:#4b5d79}.mini{border-radius:8px;background:#edf3ff;color:#2451a6;padding:5px 7px;font-size:.75rem;font-weight:700}
+    .schedule{background:#fff;border:1px solid var(--line);border-radius:20px;overflow:hidden}.week-status{background:#eef6ff;color:#31557f;padding:11px 14px;border-bottom:1px solid #dce9fb;font-size:.82rem;font-weight:700}.bedtime{background:linear-gradient(135deg,#17265d,#5542a7);color:#fff;border-radius:23px;padding:18px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 12px 28px #23256830}.bedtime .moon{font-size:2.3rem;line-height:1}.bedtime h3{margin:0 0 5px;font-size:1.12rem}.bedtime p{margin:0;color:#e8e7ff;font-size:.9rem}.bedtime .story-meta{display:block;margin:7px 0 12px;color:#dedbff;font-size:.78rem}.bedtime .play{background:#fff;color:#2d2d7f;max-width:180px}.story-panel{margin-top:12px;background:#fff;border:1px solid #d8d1ff;border-radius:19px;padding:16px}.story-panel[hidden]{display:none}.story-panel h3{margin:0 0 7px}.story-panel p{white-space:pre-line;color:#40506d;margin:0 0 13px}.story-actions{display:flex;gap:9px;flex-wrap:wrap}.story-actions button{border-radius:11px;padding:9px 12px;font-weight:750;background:#eceaff;color:#383187}.story-actions .story-close{background:#f1f3f7;color:#40506d}.day{display:grid;grid-template-columns:72px 1fr auto;align-items:center;gap:10px;padding:13px 14px;border-bottom:1px solid #edf1f6}.day:last-child{border:0}.day b{font-size:.92rem}.day span{font-size:.87rem;color:#4b5d79}.mini{border-radius:8px;background:#edf3ff;color:#2451a6;padding:5px 7px;font-size:.75rem;font-weight:700}
     .parent{margin-top:18px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:15px}.parent summary{font-weight:780;cursor:pointer}.parent ul{margin:10px 0 5px;padding-left:20px;color:#52627c;font-size:.88rem}.parent a{color:#155eef}.footer{text-align:center;color:#6c7b93;font-size:.76rem;margin:19px 10px 0}.focus{display:none;text-align:center;padding:20px;background:#fff;border:1px solid var(--line);border-radius:20px}.focus.show{display:block}.focus h2{margin:0 0 8px}.focus p{color:#52627c;margin:0 0 14px}.return{background:#e8f0ff;color:#155eef;border-radius:10px;padding:9px 12px;font-weight:700}
     @media(min-width:580px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}.card{min-height:205px}} @media(max-width:360px){.shell{padding-left:11px;padding-right:11px}.path{gap:4px}.step{font-size:.68rem}.card{padding:13px}}
   </style>
@@ -50,16 +50,80 @@
         <article class="card"><div class="icon">🧩</div><h3>若 P 則 Q</h3><p>用「如果……那麼……」練習因果關係與合理推論，看完自己出一題。</p><div class="meta">均一教育平台｜約 5 分鐘｜邏輯推理</div><a class="play" data-topic="邏輯推理" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=lpHLk3aKbI4">▶ 播放邏輯推理</a></article>
         <article class="card"><div class="icon">🔎</div><h3>國小自然小探險</h3><p>依年級探索光、聲音、熱、力與星空；看完再做一個安全的觀察紀錄。</p><div class="meta">均一國小自然｜三至六年級可依主題選看</div><a class="play" data-topic="國小自然小探險" target="_blank" rel="noopener" href="https://www.junyiacademy.org/topics/ns-ele">▶ 開啟國小自然</a></article>
       </div>
+      <h2>睡前 3 分鐘故事</h2>
+      <section class="bedtime" aria-labelledby="storyTitle"><div class="moon">🌙</div><div><h3 id="storyTitle">今晚的月光故事</h3><p id="storyTeaser">慢慢讀一小段，讓心情安靜下來。</p><span class="story-meta" id="storyMeta">每週自動換一篇・無廣告的站內閱讀</span><button class="play" id="storyOpen">🌙 開始睡前故事</button></div></section>
+      <section class="story-panel" id="storyPanel" hidden aria-live="polite"><h3 id="storyPanelTitle"></h3><p id="storyText"></p><div class="story-actions"><button id="storySpeak">🔊 朗讀這篇故事</button><button class="story-close" id="storyClose">收起故事</button></div></section>
       <h2>離開螢幕的小挑戰</h2>
       <section class="challenge"><h3 id="challengeTitle">畫一張「我想去的星球」</h3><p id="challengeCopy">幫它取名字，再畫出上面有什麼生物、天氣和交通工具。</p><div class="taskrow"><button class="check" id="check" aria-label="完成挑戰">✓</button><span id="checkText">做完後，按一下留下今日小徽章。</span></div></section>
       <h2>一週播放規劃</h2>
-      <section class="schedule" aria-label="每週播放規劃"><div class="day"><b>週一</b><span>6–8 歲：動物小學堂</span><em class="mini">10 分鐘</em></div><div class="day"><b>週二</b><span>6–8 歲：星空與觀察</span><em class="mini">10 分鐘</em></div><div class="day"><b>週三</b><span>6–8 歲：動植物小發現</span><em class="mini">10 分鐘</em></div><div class="day"><b>週四</b><span>9–12 歲：太空中心探險</span><em class="mini">15 分鐘</em></div><div class="day"><b>週五</b><span>9–12 歲：邏輯與自然</span><em class="mini">10 分鐘</em></div><div class="day"><b>週末</b><span>親子重播＋畫圖或實驗</span><em class="mini">15 分鐘</em></div></section>
+      <section class="schedule" aria-label="每週播放規劃"><div class="week-status" id="weekStatus">本週清單整理中…</div><div id="weeklySchedule"></div></section>
       <details class="parent"><summary>家長設定與分齡提醒</summary><ul><li>6–8 歲建議共看；9–12 歲可先看再用一句話說出「我學到什麼」。</li><li>建議在 <a href="https://www.youtubekids.com/" target="_blank" rel="noopener">YouTube Kids</a> 中建立孩子個人檔案，並設定核准內容。</li><li>播放前請先確認影片、字幕與廣告是否符合孩子當天的狀態；本頁的連結不會取代家長監護。</li><li>在 YouTube 中關閉「自動播放」，每次看完只做一個口說、繪畫或觀察活動。</li></ul></details>
     </section>
     <section class="focus" id="focusPanel"><h2>🎯 專注時間</h2><p id="timer">10:00</p><button class="return" id="back">回到探索地圖</button></section>
-    <p class="footer">影片版權與播放體驗由 YouTube 及各頻道管理。本工具只協助規劃與記錄親子學習。</p>
+    <p class="footer">每週清單以裝置日期自動切換；採用已挑選的官方來源，不隨機帶入陌生影片。影片版權與播放體驗由各來源平台管理。</p>
   </main>
   <script>
+    const pts=q=>'https://www.youtube.com/@PTSKIDS/search?query='+encodeURIComponent(q);
+    const science=q=>'https://www.youtube.com/@i-showfun2180/search?query='+encodeURIComponent(q);
+    const junyiNatural='https://www.junyiacademy.org/topics/ns-ele';
+    const junyi='https://www.junyiacademy.org/';
+    const entry=(age,title,source,href)=>({age,title,source,href});
+    const weeklyPlans=[
+      [entry('6–8 歲','動物小學堂','小公視・動物探索','https://www.youtube.com/watch?v=fR-HZF1kUjM'),entry('6–8 歲','雲朵與天氣','均一・國小自然',junyiNatural),entry('6–8 歲','認識星座','小公視・星空饗宴','https://www.youtube.com/watch?v=bKTSmWrxC3g'),entry('9–12 歲','衛星發射測試','小公視・太空中心','https://www.youtube.com/watch?v=JDX0TFyk-Zw'),entry('9–12 歲','若 P 則 Q','均一・思考力','https://www.youtube.com/watch?v=lpHLk3aKbI4'),entry('9–12 歲','光與聲音實驗','科教館・科普選集',science('光 聲音'))],
+      [entry('6–8 歲','海洋生物的家','小公視・海洋選集',pts('海洋 生物')),entry('6–8 歲','昆蟲的偽裝','小公視・自然選集',pts('動物 偽裝')),entry('6–8 歲','季節與植物','均一・國小自然',junyiNatural),entry('9–12 歲','太陽與影子','科教館・科普選集',science('太陽 影子')),entry('9–12 歲','資料與不確定性','均一・國小數學',junyi),entry('9–12 歲','科學方法','均一・國小自然',junyiNatural)],
+      [entry('6–8 歲','動物園照護','小公視・動物選集',pts('動物園')),entry('6–8 歲','溪流小旅行','小公視・自然選集',pts('溪流')),entry('6–8 歲','食物從哪裡來','小公視・生活探索',pts('食物')),entry('9–12 歲','空氣與風','均一・國小自然',junyiNatural),entry('9–12 歲','磁力與電','科教館・科普選集',science('磁力 電')),entry('9–12 歲','因果小推理','均一・思考力',junyi)],
+      [entry('6–8 歲','海洋保育','小公視・海洋選集',pts('海洋 保育')),entry('6–8 歲','森林的朋友','小公視・自然選集',pts('森林')),entry('6–8 歲','地球的水循環','均一・國小自然',junyiNatural),entry('9–12 歲','月亮的變化','小公視・天文選集',pts('月亮')),entry('9–12 歲','光的折射','均一・國小自然',junyiNatural),entry('9–12 歲','圖表找線索','均一・國小數學',junyi)],
+      [entry('6–8 歲','鳥類的家','小公視・動物選集',pts('鳥類')),entry('6–8 歲','兩棲爬蟲觀察','小公視・動物選集',pts('兩棲 爬蟲')),entry('6–8 歲','天氣小偵探','小公視・自然選集',pts('天氣')),entry('9–12 歲','星空觀測','小公視・天文選集',pts('星空')),entry('9–12 歲','太陽能的祕密','科教館・科普選集',science('太陽能')),entry('9–12 歲','條件推論','均一・思考力',junyi)],
+      [entry('6–8 歲','台灣島嶼生態','小公視・自然選集',pts('島嶼 生態')),entry('6–8 歲','昆蟲與環境','小公視・動物選集',pts('昆蟲')),entry('6–8 歲','種子的旅行','均一・國小自然',junyiNatural),entry('9–12 歲','地震與地球','科教館・科普選集',science('地震')),entry('9–12 歲','熱與溫度','均一・國小自然',junyiNatural),entry('9–12 歲','數感與估算','均一・國小數學',junyi)],
+      [entry('6–8 歲','動物的溝通','小公視・動物選集',pts('動物 溝通')),entry('6–8 歲','夜行動物','小公視・動物選集',pts('夜行動物')),entry('6–8 歲','海邊生物','小公視・海洋選集',pts('海邊 生物')),entry('9–12 歲','海洋與氣候','小公視・環境選集',pts('氣候 海洋')),entry('9–12 歲','電磁現象','科教館・科普選集',science('電磁')),entry('9–12 歲','問題拆解','均一・思考力',junyi)],
+      [entry('6–8 歲','校園生態','小公視・自然選集',pts('校園 生態')),entry('6–8 歲','保護棲地','小公視・動物選集',pts('棲地')),entry('6–8 歲','雲與降雨','均一・國小自然',junyiNatural),entry('9–12 歲','火山與岩石','科教館・科普選集',science('火山 岩石')),entry('9–12 歲','物質變化','均一・國小自然',junyiNatural),entry('9–12 歲','資料判讀','均一・國小數學',junyi)],
+      [entry('6–8 歲','認識保育員','小公視・動物選集',pts('保育員')),entry('6–8 歲','森林水循環','小公視・自然選集',pts('森林 水')),entry('6–8 歲','植物的身體','均一・國小自然',junyiNatural),entry('9–12 歲','行星與太陽系','小公視・天文選集',pts('太陽系')),entry('9–12 歲','力與運動','科教館・科普選集',science('力 運動')),entry('9–12 歲','機率生活題','均一・國小數學',junyi)],
+      [entry('6–8 歲','候鳥旅行','小公視・動物選集',pts('候鳥')),entry('6–8 歲','珊瑚礁生態','小公視・海洋選集',pts('珊瑚礁')),entry('6–8 歲','資源回收','小公視・生活探索',pts('資源 回收')),entry('9–12 歲','太空任務','小公視・太空選集',pts('太空')),entry('9–12 歲','環境數據','均一・國小數學',junyi),entry('9–12 歲','思考謬誤','均一・思考力',junyi)],
+      [entry('6–8 歲','動物的感官','小公視・動物選集',pts('動物 感官')),entry('6–8 歲','海洋廢棄物','小公視・海洋選集',pts('海洋 廢棄物')),entry('6–8 歲','節能小行動','小公視・生活探索',pts('節能')),entry('9–12 歲','衛星看地球','小公視・太空選集',pts('衛星 地球')),entry('9–12 歲','空氣與燃燒','均一・國小自然',junyiNatural),entry('9–12 歲','用證據說話','均一・思考力',junyi)],
+      [entry('6–8 歲','生物多樣性','小公視・動物選集',pts('生物 多樣性')),entry('6–8 歲','濕地守護','小公視・自然選集',pts('濕地')),entry('6–8 歲','自然觀察日記','均一・國小自然',junyiNatural),entry('9–12 歲','未來太空人','小公視・太空選集',pts('太空人')),entry('9–12 歲','地球暖化','小公視・環境選集',pts('全球 暖化')),entry('9–12 歲','解題策略','均一・國小數學',junyi)]
+    ];
+    const bedtimeStories=[
+      {title:'會發光的小石頭',teaser:'一顆小石頭學會把白天收進心裡。',body:'小石頭白天躺在溪邊，看見陽光在水面跳舞。晚上天黑了，它想把這份亮光送給迷路的小螞蟻。於是它安靜地想著白天的金色，心裡就亮起一點溫柔的光。小螞蟻找到回家的路，小石頭也在月光下慢慢睡著了。'},
+      {title:'雲朵的枕頭',teaser:'小雲朵把柔軟借給森林裡的朋友。',body:'一朵小雲看見小兔子今天跑得好累，便輕輕飄低，變成一個軟綿綿的枕頭。小兔子靠著它，數完三顆星星就睡著了。風伯伯經過時放慢腳步，怕吵醒牠。小雲也跟著月亮，安安靜靜地飄向夢裡。'},
+      {title:'月亮郵差',teaser:'今晚的月亮送來一封不用回信的晚安信。',body:'月亮郵差在每一扇窗前放下一封小信，信上只寫著：今天已經很努力了。小女孩讀完，把信放在枕頭旁。她想起白天學會的一件小事，也想起一個還沒解開的問題。月亮說，問題明天再想，現在先讓眼睛休息。'},
+      {title:'慢慢走的蝸牛',teaser:'不必跑第一名，也能看見美麗的路。',body:'小蝸牛怕自己走得慢，總是望著遠方著急。老樹告訴它，慢慢走的人，才看得到露珠裡的小彩虹。小蝸牛停下來看一看，真的看見葉子上的銀色月光。它把背殼當成小房子，安心地睡在一片大葉子下。'},
+      {title:'星星的口袋',teaser:'把今天的小煩惱放進星星口袋裡。',body:'小熊睡不著，因為它還在想白天弄倒的積木。星星伸出一個透明口袋，請小熊把煩惱放進去。口袋在夜空裡晃啊晃，變成一顆不那麼刺眼的小星。小熊深呼吸三次，發現明天可以再把積木蓋好。'},
+      {title:'海浪的搖籃曲',teaser:'海浪一下一下，替每個貝殼說晚安。',body:'海浪來到沙灘邊，對第一個貝殼說晚安，對第二個小蟹洞說晚安。它沒有急著往前，只是規律地來、規律地回去。小海龜聽著聽著，覺得心裡也像海面一樣平靜。它把頭靠在沙上，做了一個藍色的夢。'},
+      {title:'借來的勇氣',teaser:'小芽在夜裡明白，勇氣可以先小小一點。',body:'花盆裡的小芽擔心明天的雨太大。窗邊的薄荷對它說，勇氣不用很大，像一滴露水也可以。小芽把根抓穩，等著明天來。夜裡的雨聲像輕輕拍手，它在安全的泥土裡睡得很香。'},
+      {title:'紙船去旅行',teaser:'一張小紙船，帶著祝福慢慢漂。',body:'小男孩把一張紙折成船，寫下今天最開心的事：和朋友分享餅乾。紙船沒有真的出發，卻在他的想像裡漂過河、越過橋。它把這份快樂送給需要的人。小男孩把紙船放在書桌上，帶著微笑閉上眼睛。'},
+      {title:'不怕黑的小燈',teaser:'黑暗不是空空的，它裝著安靜和休息。',body:'小燈第一次遇見停電，害怕得不敢眨眼。奶奶點了一根小蠟燭，說黑暗會把不重要的東西藏起來，讓我們看見彼此。小燈聽著家人的呼吸聲，發現夜晚也有溫暖。電回來時，它已經不那麼怕黑了。'},
+      {title:'樹葉的晚安舞',teaser:'每一片樹葉都用自己的速度跳舞。',body:'夜風來了，樹葉們開始輕輕搖擺。有的轉一圈，有的只點點頭，沒有哪一片被催促。小松鼠躺在樹枝上，看著看著，眼皮也跟著慢慢落下。樹葉還在跳舞，但聲音已經像很遠很遠的夢。'},
+      {title:'小河的祕密',teaser:'小河告訴魚兒，休息不是停止前進。',body:'小魚問小河，為什麼晚上流得好像比較慢。小河說，我沒有停止，只是把聲音放小一點，讓岸邊的花可以睡覺。小魚懂了，也躲進水草裡。明天太陽出來，它們還會一起往前游。'},
+      {title:'明天的種子',teaser:'把期待種下，就可以安心睡覺。',body:'小女孩把明天想做的事畫成一顆小種子：幫植物澆水、問老師一個問題、抱抱家人。她把種子圖放進抽屜，告訴自己現在不用把每件事都完成。月亮照著抽屜，像替種子蓋上一層溫柔的土。'}
+    ];
+    function isoWeek(date){
+      const local=new Date(date.getFullYear(),date.getMonth(),date.getDate());
+      const day=(local.getDay()+6)%7; local.setDate(local.getDate()-day+3);
+      const firstThursday=new Date(local.getFullYear(),0,4);
+      return 1+Math.round(((local-firstThursday)/86400000-3+((firstThursday.getDay()+6)%7))/7);
+    }
+    const now=new Date(),weekNumber=isoWeek(now),planIndex=(weekNumber-1)%weeklyPlans.length,activePlan=weeklyPlans[planIndex],activeStory=bedtimeStories[planIndex];
+    const allPlanTitles=weeklyPlans.flat().map(item=>item.title);
+    if(new Set(allPlanTitles).size!==allPlanTitles.length) console.warn('每週清單有重複項目');
+    document.getElementById('weekStatus').textContent='本週第 '+weekNumber+' 週｜12 週不重複輪播：本週為第 '+(planIndex+1)+' 組，下週一自動切換。';
+    const weeklySchedule=document.getElementById('weeklySchedule');
+    activePlan.forEach((item,index)=>{
+      const row=document.createElement('div'); row.className='day';
+      const day=document.createElement('b'); day.textContent=['週一','週二','週三','週四','週五','週末'][index];
+      const text=document.createElement('span'); text.textContent=item.age+'｜'+item.title+'・'+item.source;
+      const link=document.createElement('a'); link.className='mini'; link.target='_blank'; link.rel='noopener'; link.href=item.href; link.dataset.topic=item.title; link.textContent='開啟';
+      row.append(day,text,link); weeklySchedule.appendChild(row);
+    });
+    document.getElementById('storyTitle').textContent='🌙 '+activeStory.title;
+    document.getElementById('storyTeaser').textContent=activeStory.teaser;
+    document.getElementById('storyMeta').textContent='本週第 '+(planIndex+1)+' 篇・約 3 分鐘・無廣告站內閱讀';
+    document.getElementById('storyPanelTitle').textContent=activeStory.title;
+    document.getElementById('storyText').textContent=activeStory.body;
+    const storyPanel=document.getElementById('storyPanel');
+    document.getElementById('storyOpen').onclick=()=>{storyPanel.hidden=false;storyPanel.scrollIntoView({behavior:'smooth',block:'nearest'})};
+    document.getElementById('storyClose').onclick=()=>{if('speechSynthesis' in window) speechSynthesis.cancel();storyPanel.hidden=true};
+    document.getElementById('storySpeak').onclick=()=>{if(!('speechSynthesis' in window)) return; speechSynthesis.cancel();const say=new SpeechSynthesisUtterance(activeStory.title+'。'+activeStory.body);say.lang='zh-TW';say.rate=.78;speechSynthesis.speak(say)};
+
     const topics=['動物小學堂','星空饗宴','動植物小發現','太空中心探險','邏輯推理','國小自然小探險'];
     const challenges=[
       ['畫一張「我想去的星球」','幫它取名字，再畫出上面有什麼生物、天氣和交通工具。'],

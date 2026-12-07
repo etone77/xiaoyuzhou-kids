@@ -1,0 +1,14 @@
+{
+  "name": "�p�t�z�ʬ�",
+  "short_name": "�p�t�z�ʬ�",
+  "description": "�ൣ�ʬ챴���P�q���v���p�e",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f7fbff",
+  "theme_color": "#155eef",
+  "lang": "zh-Hant-TW",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
+
